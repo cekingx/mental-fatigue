@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Fatigue Checklist</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 40px;
+        }
+        
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+        
+        .fatigue-meter {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .fatigue-score {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 10px 0;
+            transition: color 0.3s;
+        }
+        
+        .fatigue-score.low {
+            color: #27ae60;
+        }
+        
+        .fatigue-score.moderate {
+            color: #f39c12;
+        }
+        
+        .fatigue-score.high {
+            color: #e74c3c;
+        }
+        
+        .fatigue-label {
+            font-size: 1.3em;
+            font-weight: 500;
+            margin-top: 10px;
+        }
+        
+        .fatigue-description {
+            margin-top: 15px;
+            font-size: 1.1em;
+            color: #555;
+            font-weight: 500;
+        }
+        
+        .threshold-guide {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .threshold-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .threshold-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+        }
+        
+        .threshold-dot.low {
+            background-color: #27ae60;
+        }
+        
+        .threshold-dot.moderate {
+            background-color: #f39c12;
+        }
+        
+        .threshold-dot.high {
+            background-color: #e74c3c;
+        }
+        
+        h2 {
+            color: #34495e;
+            font-size: 1.5em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+        
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            margin: 15px 0;
+            padding: 12px;
+            border-radius: 8px;
+            transition: background-color 0.2s;
+        }
+        
+        .checklist-item:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .checklist-item input[type="checkbox"] {
+            margin-right: 12px;
+            margin-top: 4px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        
+        .checklist-item label {
+            cursor: pointer;
+            user-select: none;
+            flex-grow: 1;
+        }
+        
+        .key-question {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .important-rule {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 6px;
+        }
+        
+        .important-rule p {
+            margin: 8px 0;
+            font-weight: 500;
+        }
+        
+        .prevention-section {
+            background-color: #e8f5e9;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+        }
+        
+        .prevention-section ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        
+        .prevention-section li {
+            margin: 8px 0;
+        }
+        
+        .remember-section {
+            background-color: #f3e5f5;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+        }
+        
+        .reset-button {
+            display: block;
+            margin: 30px auto 0;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .reset-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .reset-button:active {
+            transform: translateY(0);
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            h2 {
+                font-size: 1.3em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧠 Mental Fatigue Checklist</h1>
+        <p class="subtitle">Use this when considering whether to push yourself further or rest</p>
+        
+        <div class="fatigue-meter">
+            <div class="fatigue-label">Your Fatigue Score</div>
+            <div class="fatigue-score low" id="fatigueScore">0 / 16</div>
+            <div class="fatigue-description" id="fatigueDescription">You're doing well - no signs of fatigue</div>
+            <div class="threshold-guide">
+                <div class="threshold-item">
+                    <div class="threshold-dot low"></div>
+                    <span>0-4: Low fatigue</span>
+                </div>
+                <div class="threshold-item">
+                    <div class="threshold-dot moderate"></div>
+                    <span>5-9: Moderate - consider rest</span>
+                </div>
+                <div class="threshold-item">
+                    <div class="threshold-dot high"></div>
+                    <span>10+: High - rest needed</span>
+                </div>
+            </div>
+        </div>
+        
+        <section>
+            <h2>💪 Physical Signals</h2>
+            <div class="checklist-item">
+                <input type="checkbox" id="physical1">
+                <label for="physical1">I'm having trouble focusing on sentences when reading, or need to reread things multiple times</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="physical2">
+                <label for="physical2">My eyes feel strained or heavy</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="physical3">
+                <label for="physical3">I feel physically tired in my body, even if I think I "should" have energy</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="physical4">
+                <label for="physical4">I'm craving sugar or caffeine more than usual</label>
+            </div>
+        </section>
+        
+        <section>
+            <h2>🧩 Mental Signals</h2>
+            <div class="checklist-item">
+                <input type="checkbox" id="mental1">
+                <label for="mental1">When I think about the task ahead, it feels unreasonably difficult or overwhelming</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="mental2">
+                <label for="mental2">I'm making more small mistakes than normal (typos, forgetting things, misplacing items)</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="mental3">
+                <label for="mental3">My mind is wandering more than usual, or I'm easily distracted</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="mental4">
+                <label for="mental4">Simple decisions feel harder than they should</label>
+            </div>
+        </section>
+        
+        <section>
+            <h2>😔 Emotional Signals</h2>
+            <div class="checklist-item">
+                <input type="checkbox" id="emotional1">
+                <label for="emotional1">I'm feeling irritable, frustrated, or emotionally flat</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="emotional2">
+                <label for="emotional2">My sense of humor has disappeared</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="emotional3">
+                <label for="emotional3">I'm feeling pessimistic about things I'm normally optimistic about</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="emotional4">
+                <label for="emotional4">I feel a sense of dread or resistance about doing things I usually enjoy</label>
+            </div>
+        </section>
+        
+        <section>
+            <h2>⚠️ Substance & Behavior Changes</h2>
+            <div class="checklist-item">
+                <input type="checkbox" id="substance1">
+                <label for="substance1">I'm craving nicotine, even though I don't normally (or cravings are increased)</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="substance2">
+                <label for="substance2">I'm drinking more coffee/energy drinks than usual to function</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="substance3">
+                <label for="substance3">I'm reaching for alcohol or other substances to "wind down"</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="substance4">
+                <label for="substance4">I'm engaging in more compulsive behaviors (excessive scrolling, shopping, gaming)</label>
+            </div>
+        </section>
+        
+        <div class="key-question">
+            <strong>The Key Question:</strong><br>
+            If I rest now, will I be more productive overall in the next few days than if I push through?
+        </div>
+        
+        <div class="important-rule">
+            <p><strong>⚡ Important Rule:</strong></p>
+            <p>If you have to convince yourself you're not tired, you're tired.</p>
+            <p style="margin-top: 12px; font-weight: normal;">The fact that you're checking this list probably means you need rest.</p>
+        </div>
+        
+        <div class="prevention-section">
+            <h2>🛡️ Prevention Strategy</h2>
+            <ul>
+                <li>Schedule rest time in your calendar like work tasks</li>
+                <li>Do twice-daily check-ins (mid-morning and mid-afternoon)</li>
+                <li>Ask yourself: "How hard does this feel compared to how hard it should feel?"</li>
+                <li>If there's a mismatch between expected and actual difficulty, that's your cue to rest</li>
+            </ul>
+        </div>
+        
+        <div class="remember-section">
+            <h2>💡 Remember</h2>
+            <p>Substance cravings and behavior changes are late-stage warnings - you're already in deficit by this point. Try to catch the earlier signals (focus issues, emotional changes, tasks feeling unreasonably hard) before reaching this stage.</p>
+        </div>
+        
+        <button class="reset-button" onclick="resetChecklist()">Reset Checklist</button>
+    </div>
+    
+    <script>
+        function updateFatigueScore() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            const checked = Array.from(checkboxes).filter(cb => cb.checked).length;
+            const total = checkboxes.length;
+            
+            const scoreElement = document.getElementById('fatigueScore');
+            const descriptionElement = document.getElementById('fatigueDescription');
+            
+            scoreElement.textContent = `${checked} / ${total}`;
+            
+            // Update color and description based on score
+            scoreElement.className = 'fatigue-score';
+            
+            if (checked === 0) {
+                scoreElement.classList.add('low');
+                descriptionElement.textContent = "You're doing well - no signs of fatigue";
+            } else if (checked <= 4) {
+                scoreElement.classList.add('low');
+                descriptionElement.textContent = "Minor signs - monitor yourself, but you're likely okay";
+            } else if (checked <= 9) {
+                scoreElement.classList.add('moderate');
+                descriptionElement.textContent = "⚠️ Moderate fatigue - strongly consider taking a break";
+            } else {
+                scoreElement.classList.add('high');
+                descriptionElement.textContent = "🛑 High fatigue - you need rest, not more work";
+            }
+        }
+        
+        function resetChecklist() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            updateFatigueScore();
+        }
+        
+        // Add event listeners to all checkboxes
+        document.addEventListener('DOMContentLoaded', function() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', updateFatigueScore);
+            });
+        });
+    </script>
+</body>
+</html>
